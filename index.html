@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ticket de Compra</title>
+    <style>
+        div {
+            border: 1px solid black;
+            width: 300px;
+            height: 200px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- Título del ejercicio -->
+    <h2>Ticket de Compra</h2>
+    <!-- Creo los Inputs para añadir productos con id para utilizarlo en el DOM -->
+    Concepto: <input type="text" id="concepto">
+    Importe: <input type="number" id="importe">
+    <!-- Botón para añadir productos utilizando onclik para utilizar la función-->
+    <button onclick="añadir()">Añadir</button>
+    <br><br>
+    <!-- Creamos un div para hacer la caja de los productos -->
+    <div id="caja">
+        <ul id="lista"></ul>
+    </div>
+
+    <!-- Total debajo de la caja de productos -->
+    <p id="total">Total: 0€</p>
+
+    <script>
+        // Variable para almacenar el total de la compra
+        let total = 0;
+            // Función para añadir productos a la lista y actualizar el total  
+        function añadir() {
+            let concepto = document.getElementById("concepto").value;
+            let importe = document.getElementById("importe").value;
+
+            // Crear elemento
+            let li = document.createElement("li");
+            li.textContent = concepto + " - " + importe + "€";
+
+            // Añadir a la lista de productos
+            document.getElementById("lista").appendChild(li);
+
+            // Sumar total despues del div
+            total = total + parseFloat(importe);
+
+            // Mostrar total debajo del div
+            document.getElementById("total").textContent = "Total: " + total + "€";
+
+            // Limpiar inputs
+            document.getElementById("concepto").value = "";
+            document.getElementById("importe").value = "";
+        }
+    </script>
+
+</body>
+</html>
